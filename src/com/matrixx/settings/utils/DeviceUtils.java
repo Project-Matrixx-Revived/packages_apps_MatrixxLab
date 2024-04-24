@@ -38,6 +38,8 @@ import static org.lineageos.internal.util.DeviceKeysConstants.*;
 
 import java.util.Arrays;
 
+import java.util.Arrays;
+
 public class DeviceUtils {
 
     /* returns whether the device has a centered display cutout or not. */
@@ -208,6 +210,11 @@ public class DeviceUtils {
             return false;
         }
         return true;
+    }
+
+    public static boolean isCurrentlySupportedPixel() {
+        boolean isPixelDevice = SystemProperties.get("ro.product.model").matches("Pixel [3-9][a-zA-Z ]*");
+        return isPixelDevice;
     }
 
     public static boolean isCurrentlySupportedPixel() {
