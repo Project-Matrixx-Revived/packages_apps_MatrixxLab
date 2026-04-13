@@ -1481,4 +1481,17 @@
         <item>None</item>
 >>>>>>> 1d12e5f (Evolver: Introduce per-apps spoofing [2/2]):res/values/evolution_arrays.xml
     </string-array>
+
+    <!-- TrickyStore -->
+    <string-array name="ts_target_mode_entries">
+        <item>@string/ts_target_mode_auto</item>
+        <item>@string/ts_target_mode_leaf</item>
+        <item>@string/ts_target_mode_cert</item>
+    </string-array>
+ 
+    <string-array name="ts_target_mode_values">
+        <item>auto</item>
+        <item>leaf</item>
+        <item>cert</item>
+    </string-array>
 </resources>
