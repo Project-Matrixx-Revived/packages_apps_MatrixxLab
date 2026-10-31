@@ -1426,6 +1426,7 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="action_select_all">Select all</string>
     <string name="action_restart">Restart</string>
     <string name="action_reboot_now">Reboot now</string>
+    <string name="action_deselect_unnecessary">Deselect unnecessary</string>
     <string name="show_system_apps">Show system apps</string>
     <string name="hide_system_apps">Hide system apps</string>
     <string name="top">Top</string>
