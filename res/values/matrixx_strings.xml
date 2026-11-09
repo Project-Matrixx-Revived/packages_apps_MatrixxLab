@@ -1971,6 +1971,7 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="pif_fingerprint_spoofing">Spoofing</string>
     <string name="pif_patch_age">Patch %1$s \u00b7 %2$dd old</string>
     <string name="pif_recommended_suffix">Recommended</string>
+    <string name="pif_device_suggested">%1$s · Suggested</string>
     <string name="pif_vending_finger_custom_clear_hint">Tap to turn off</string>
     <string name="ts_chip_checking">Checking</string>
     <string name="ts_chip_expiring">Expiring</string>
