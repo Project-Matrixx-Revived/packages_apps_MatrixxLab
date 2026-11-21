@@ -1583,6 +1583,7 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="ts_no_keybox">No keybox installed</string>
     <string name="ts_keybox_installed">Keybox installed</string>
     <string name="ts_keybox_imported">Keybox imported successfully</string>
+    <string name="ts_keybox_exported">Keybox saved</string>
     <string name="ts_keybox_extract_failed">Could not read a keybox from that file: %s</string>
     <string name="ts_wipe_playstore_message">Play Store caches integrity verdicts. Clear its data now so the new keybox takes effect right away? This will sign you out and clear its local cache and download queue.</string>
     <string name="ts_delete_keybox">Delete keybox</string>
@@ -1968,6 +1969,7 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="wallpaper_styles_title">Wallpaper styles</string>
     <!-- Spoofing (from Evolution X) -->
     <string name="action_import">Import</string>
+    <string name="action_export">Export</string>
     <string name="pif_active_model">Active: %1$s</string>
     <string name="pif_canary_fingerprint">Canary fingerprint</string>
     <string name="pif_days_left">%1$dd left</string>
