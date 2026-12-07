@@ -138,6 +138,7 @@ class TrickyStore : SettingsPreferenceFragment() {
 
         private const val TRICKYSTORE_ENABLED_KEY    = "spoof_trickystore_enabled"
         private const val AUTO_TARGET_KEY            = "spoof_trickystore_auto_target"
+        private const val KEYBOX_ALERTS_KEY          = "spoof_trickystore_keybox_alerts"
         private const val DUCK_RKP_ENABLED_KEY       = "spoof_duck_rkp_enabled"
 
         private const val VENDING_PACKAGE            = "com.android.vending"
@@ -386,6 +387,13 @@ class TrickyStore : SettingsPreferenceFragment() {
             ui.autoTarget = enabled
         }
 
+        // Read by frameworks' KeyboxAlerts, which posts and clears the notifications.
+        override fun onKeyboxAlertsChange(enabled: Boolean) {
+            Settings.Secure.putInt(
+                requireContext().contentResolver, KEYBOX_ALERTS_KEY, if (enabled) 1 else 0)
+            ui.keyboxAlerts = enabled
+        }
+
         override fun onFetchKeybox() = fetchOfficialKeybox()
 
         override fun onImportKeybox() {
@@ -529,6 +537,7 @@ class TrickyStore : SettingsPreferenceFragment() {
         )
         ui.enabled = isTrickyStoreEnabled
         ui.autoTarget = Settings.System.getInt(resolver, AUTO_TARGET_KEY, 1) != 0
+        ui.keyboxAlerts = Settings.Secure.getInt(resolver, KEYBOX_ALERTS_KEY, 1) != 0
         ui.keyboxExists = keyboxExists
         ui.targetCount = targets.size
 
