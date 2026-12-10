@@ -27,7 +27,6 @@ import androidx.preference.PreferenceCategory;
 import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.internal.logging.nano.MetricsProto;
-import com.android.internal.util.matrixx.OmniJawsClient;
 
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
@@ -138,7 +137,7 @@ public class LockScreen extends SettingsPreferenceFragment
     private void updateWeatherSettings() {
         if (mWeather == null || mSmartspace == null) return;
 
-        boolean weatherEnabled = OmniJawsClient.get().isOmniJawsEnabled(getContext());
+        boolean weatherEnabled = com.android.internal.util.matrixx.Utils.isPackageInstalled(getContext(), "org.omnirom.omnijaws");
         mWeather.setEnabled(!mSmartspace.isChecked() && weatherEnabled);
         mWeather.setSummary(!mSmartspace.isChecked() && weatherEnabled
                 ? R.string.lockscreen_weather_summary

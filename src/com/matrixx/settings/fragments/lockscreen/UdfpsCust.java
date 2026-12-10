@@ -70,7 +70,7 @@ public class UdfpsCust extends SettingsPreferenceFragment implements
         mUdfpsIconType = findPreference(UDFPS_ICON_TYPE);
         if (mUdfpsIconType != null) {
             int iconType = Settings.System.getIntForUser(resolver,
-                    Settings.System.UDFPS_ICON_TYPE, ICON_TYPE_PREBUILT,
+                    "udfps_icon_type", ICON_TYPE_PREBUILT,
                     UserHandle.USER_CURRENT);
             mUdfpsIconType.setValue(String.valueOf(iconType));
             mUdfpsIconType.setSummary(mUdfpsIconType.getEntry());
@@ -81,7 +81,7 @@ public class UdfpsCust extends SettingsPreferenceFragment implements
         mUdfpsCustomIconSelect = findPreference(UDFPS_CUSTOM_ICON_SELECT);
 
         int currentIconType = Settings.System.getIntForUser(resolver,
-                Settings.System.UDFPS_ICON_TYPE, ICON_TYPE_PREBUILT,
+                "udfps_icon_type", ICON_TYPE_PREBUILT,
                 UserHandle.USER_CURRENT);
         updateUdfpsPreferencesForIconType(currentIconType);
     }
@@ -99,7 +99,7 @@ public class UdfpsCust extends SettingsPreferenceFragment implements
             if (isCustom) {
                 String customPath = Settings.System.getStringForUser(
                         getActivity().getContentResolver(),
-                        Settings.System.UDFPS_CUSTOM_FP_ICON_PATH,
+                        "udfps_custom_fp_icon_path",
                         UserHandle.USER_CURRENT);
                 if (customPath != null && !customPath.isEmpty()) {
                     mUdfpsCustomIconSelect.setSummary(R.string.udfps_custom_icon_selected);
@@ -120,7 +120,7 @@ public class UdfpsCust extends SettingsPreferenceFragment implements
         if (UDFPS_ICON_TYPE.equals(key)) {
             int value = Integer.parseInt((String) newValue);
             Settings.System.putIntForUser(resolver,
-                    Settings.System.UDFPS_ICON_TYPE, value, UserHandle.USER_CURRENT);
+                    "udfps_icon_type", value, UserHandle.USER_CURRENT);
 
             int index = mUdfpsIconType.findIndexOfValue((String) newValue);
             if (index >= 0) mUdfpsIconType.setSummary(mUdfpsIconType.getEntries()[index]);
@@ -182,7 +182,7 @@ public class UdfpsCust extends SettingsPreferenceFragment implements
                     }
 
                     Settings.System.putStringForUser(getActivity().getContentResolver(),
-                            Settings.System.UDFPS_CUSTOM_FP_ICON_PATH, savedPath, UserHandle.USER_CURRENT);
+                            "udfps_custom_fp_icon_path", savedPath, UserHandle.USER_CURRENT);
                     
                     if (mUdfpsCustomIconSelect != null) {
                         mUdfpsCustomIconSelect.setSummary(R.string.udfps_custom_icon_selected);
