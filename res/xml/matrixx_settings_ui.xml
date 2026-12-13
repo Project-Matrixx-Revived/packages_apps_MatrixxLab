@@ -99,6 +99,13 @@
             android:title="@string/pulse_on_new_tracks_title"
             android:summary="@string/pulse_on_new_tracks_summary" />
 
+        <!-- Navigation bar pulse (style options live in Lockscreen > Pulse) -->
+        <com.matrixx.settings.preferences.SecureSettingSwitchPreference
+            android:key="navigation_pulse_enabled"
+            android:title="@string/pulse_navbar_title"
+            android:summary="@string/pulse_navbar_summary"
+            android:defaultValue="false" />
+
         <!-- Display Cutout -->
         <Preference
             android:key="display_cutout_force_fullscreen_settings"

@@ -42,6 +42,15 @@ public class PulseSettings extends SettingsPreferenceFragment implements
     private static final String KEY_PULSE_COLOR = "pulse_color";
     private static final String KEY_PULSE_CUSTOM_COLOR = "pulse_custom_color";
     private static final String KEY_PULSE_BASS_HAPTICS = "pulse_bass_haptics";
+    private static final String KEY_LOCKSCREEN_PULSE = "lockscreen_pulse_enabled";
+    private static final String KEY_NAVBAR_PULSE = "navigation_pulse_enabled";
+    // Style options shared by the lockscreen and navigation bar pulse;
+    // the navbar switch itself is in User Interface.
+    private static final String[] SHARED_KEYS = {
+            KEY_PULSE_BASS_HAPTICS, KEY_PULSE_RENDERER, "pulse_rounded_bars", KEY_PULSE_COLOR,
+            KEY_PULSE_CUSTOM_COLOR, "pulse_bar_count", "pulse_height_multiplier" };
+
+    private Preference mLockscreenPulse;
 
     private SecureSettingListPreference mPulseRenderer;
     private SecureSettingListPreference mPulseColor;
@@ -75,11 +84,31 @@ public class PulseSettings extends SettingsPreferenceFragment implements
         if (!hapticAvailable) {
             getPreferenceScreen().removePreference(findPreference(KEY_PULSE_BASS_HAPTICS));
         }
+
+        mLockscreenPulse = findPreference(KEY_LOCKSCREEN_PULSE);
+        if (mLockscreenPulse != null) mLockscreenPulse.setOnPreferenceChangeListener(this);
+        updateSharedEnabled(isSecureOn(KEY_LOCKSCREEN_PULSE), isSecureOn(KEY_NAVBAR_PULSE));
+    }
+
+    private boolean isSecureOn(String key) {
+        return Settings.Secure.getIntForUser(getContentResolver(), key, 0,
+                UserHandle.USER_CURRENT) != 0;
+    }
+
+    private void updateSharedEnabled(boolean lockscreen, boolean navbar) {
+        boolean enabled = lockscreen || navbar;
+        for (String key : SHARED_KEYS) {
+            Preference pref = findPreference(key);
+            if (pref != null) pref.setEnabled(enabled);
+        }
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        if (preference == mPulseRenderer) {
+        if (preference == mLockscreenPulse) {
+            updateSharedEnabled((Boolean) newValue, isSecureOn(KEY_NAVBAR_PULSE));
+            return true;
+        } else if (preference == mPulseRenderer) {
             String value = (String) newValue;
             updatePreferenceVisibility(value, getCurrentColorMode());
             return true;

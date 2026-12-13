@@ -618,6 +618,8 @@
     <string name="pulse_settings_title">Pulse Visualizer</string>
     <string name="pulse_show_on_ambient_title">Show on ambient display</string>
     <string name="pulse_show_on_ambient_summary">Display visualizer on always-on display and ambient mode. Disable to show only on lockscreen.</string>
+    <string name="pulse_navbar_title">Navigation bar pulse</string>
+    <string name="pulse_navbar_summary">Show the music visualizer along the navigation bar. Style it in Lockscreen &gt; Pulse</string>
     <string name="pulse_settings_summary">Show a bar visualizer on the lock screen while music is playing</string>
     <string name="ambient_pulse_enabled_title">Ambient Pulse</string>
     <string name="ambient_pulse_enabled_summary">Show visualizer on Ambient Display</string>
