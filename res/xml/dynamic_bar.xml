@@ -44,11 +44,51 @@
         android:dependency="ax_dynamic_bar_keyguard_enabled" />
 
     <com.matrixx.settings.preferences.SecureSettingSwitchPreference
-        android:key="ax_dynamic_bar_keyguard_music_pill"
-        android:title="@string/dynamic_bar_keyguard_music_pill"
-        android:summary="@string/dynamic_bar_keyguard_music_pill_summary"
+        android:key="ax_dynamic_bar_haptics"
+        android:title="@string/dynamic_bar_haptics"
+        android:summary="@string/dynamic_bar_haptics_summary"
+        android:defaultValue="true"
+        android:dependency="ax_dynamic_bar_enabled" />
+
+    <com.matrixx.settings.preferences.SecureSettingSwitchPreference
+        android:key="ax_dynamic_bar_chip_morph"
+        android:title="@string/dynamic_bar_chip_morph"
+        android:summary="@string/dynamic_bar_chip_morph_summary"
+        android:defaultValue="true"
+        android:dependency="ax_dynamic_bar_enabled" />
+
+    <com.matrixx.settings.preferences.SecureSettingSwitchPreference
+        android:key="ax_dynamic_bar_center_island"
+        android:title="@string/dynamic_bar_center_island"
+        android:summary="@string/dynamic_bar_center_island_summary"
         android:defaultValue="false"
-        android:dependency="ax_dynamic_bar_keyguard_enabled" />
+        android:dependency="ax_dynamic_bar_enabled" />
+
+    <com.matrixx.settings.preferences.SecureSettingListPreference
+        android:key="ax_dynamic_bar_card_style"
+        android:title="@string/dynamic_bar_card_style"
+        android:entries="@array/dynamic_bar_card_style_entries"
+        android:entryValues="@array/dynamic_bar_card_style_values"
+        android:summary="%s"
+        android:defaultValue="0"
+        android:dependency="ax_dynamic_bar_enabled" />
+
+    <com.matrixx.settings.preferences.SecureSettingListPreference
+        android:key="shade_color_style"
+        android:title="@string/shade_color_style_title"
+        android:summary="@string/shade_color_style_summary"
+        android:dialogTitle="@string/shade_color_style_title"
+        android:entries="@array/shade_color_style_entries"
+        android:entryValues="@array/shade_color_style_values"
+        android:defaultValue="0"
+        android:dependency="ax_dynamic_bar_enabled" />
+
+    <Preference
+        android:key="dynamic_bar_lyrics_settings"
+        android:title="@string/dynamic_bar_lyrics_title"
+        android:summary="@string/dynamic_bar_lyrics_settings_summary"
+        android:fragment="com.matrixx.settings.fragments.statusbar.DynamicBarLyrics"
+        android:dependency="ax_dynamic_bar_lyrics" />
 
     <PreferenceCategory
         android:key="dynamic_bar_events_category"
@@ -69,12 +109,35 @@
             android:icon="@drawable/ic_music_note"
             android:defaultValue="true" />
 
+        <com.matrixx.settings.preferences.SecureSettingSwitchPreference
+            android:key="ax_dynamic_bar_lyrics"
+            android:title="@string/dynamic_bar_event_lyrics"
+            android:summary="@string/dynamic_bar_event_lyrics_summary"
+            android:icon="@drawable/ic_lyrics"
+            android:defaultValue="true"
+            android:dependency="event_media" />
+
+        <SwitchPreferenceCompat
+            android:key="event_call"
+            android:title="@string/dynamic_bar_event_call"
+            android:summary="@string/dynamic_bar_event_call_summary"
+            android:icon="@drawable/ic_call_ring"
+            android:defaultValue="true" />
+
         <SwitchPreferenceCompat
             android:key="event_notification"
             android:title="@string/dynamic_bar_event_notification"
             android:summary="@string/dynamic_bar_event_notification_summary"
             android:icon="@drawable/ic_notifications"
             android:defaultValue="true" />
+
+        <com.matrixx.settings.preferences.SecureSettingSwitchPreference
+            android:key="ax_dynamic_bar_compact_notifications"
+            android:title="@string/dynamic_bar_compact_notifications"
+            android:summary="@string/dynamic_bar_compact_notifications_summary"
+            android:icon="@drawable/ic_compact_notifications"
+            android:defaultValue="true"
+            android:dependency="event_notification" />
 
         <SwitchPreferenceCompat
             android:key="event_timer"
@@ -187,12 +250,12 @@
     </PreferenceCategory>
 
     <PreferenceCategory
-        android:key="dynamic_bar_footer_category">
+        android:key="dynamic_bar_footer_category"
+        android:title="@string/dynamic_bar_footer_title">
 
-        <Preference
+        <com.android.settingslib.widget.FooterPreference
             android:key="dynamic_bar_footer"
-            android:title="@string/dynamic_bar_footer_title"
-            android:summary="@string/dynamic_bar_footer_body"
+            android:title="@string/dynamic_bar_footer_body"
             android:icon="@drawable/ic_info"
             android:selectable="false" />
     </PreferenceCategory>

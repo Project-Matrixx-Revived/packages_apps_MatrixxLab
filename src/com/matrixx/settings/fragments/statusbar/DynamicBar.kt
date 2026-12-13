@@ -14,11 +14,14 @@ import android.os.Handler
 import android.os.Looper
 import android.os.UserHandle
 import android.provider.Settings
+import android.view.Surface
+import android.view.WindowManager
 import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
+import com.matrixx.settings.utils.DeviceUtils
 import org.json.JSONArray
 
 class DynamicBar : SettingsPreferenceFragment() {
@@ -30,8 +33,12 @@ class DynamicBar : SettingsPreferenceFragment() {
     private var settingsObserver: ContentObserver? = null
 
     private val eventTypeIds = listOf(
+        "screen_recording",
+        "privacy",
         "audio_recording",
         "media",
+        "call",
+        "notification",
         "timer",
         "stopwatch",
         "alarm",
@@ -42,6 +49,7 @@ class DynamicBar : SettingsPreferenceFragment() {
         "vpn",
         "clipboard",
         "torch",
+        "casting",
         "promoted_ongoing",
         "sports",
         "app_switch",
@@ -52,8 +60,22 @@ class DynamicBar : SettingsPreferenceFragment() {
         super.onCreate(savedInstanceState)
         addPreferencesFromResource(R.xml.dynamic_bar)
 
+        if (!DeviceUtils.hasVibrator(requireContext())) {
+            findPreference<Preference>(SETTINGS_KEY_HAPTICS)?.let {
+                preferenceScreen.removePreference(it)
+            }
+        }
+
+        if (!hasCenterCutout(requireContext())) {
+            findPreference<Preference>(SETTINGS_KEY_CENTER_ISLAND)?.let {
+                preferenceScreen.removePreference(it)
+            }
+        }
+
         setupKeyguardSubPrefs()
+        setupCardStyle()
         setupEventToggles()
+        updateCompactNotificationVisibility()
         registerObserver()
     }
 
@@ -77,7 +99,24 @@ class DynamicBar : SettingsPreferenceFragment() {
 
     private fun updateKeyguardSubPrefsVisibility(keyguardEnabled: Boolean) {
         findPreference<Preference>(SETTINGS_KEY_BATTERY_CHIP_MODE)?.isVisible = keyguardEnabled
-        findPreference<Preference>(SETTINGS_KEY_MUSIC_PILL)?.isVisible = keyguardEnabled
+    }
+
+    private fun setupCardStyle() {
+        findPreference<Preference>(SETTINGS_KEY_CARD_STYLE)?.setOnPreferenceChangeListener {
+                _, newValue ->
+            updateShadeStyleVisibility((newValue as String).toIntOrNull() ?: 0)
+            true
+        }
+        updateShadeStyleVisibility(
+            Settings.Secure.getIntForUser(
+                resolver, SETTINGS_KEY_CARD_STYLE, 0, UserHandle.USER_CURRENT
+            )
+        )
+    }
+
+    private fun updateShadeStyleVisibility(cardStyle: Int) {
+        findPreference<Preference>(SETTINGS_KEY_SHADE_COLOR_STYLE)?.isVisible =
+            cardStyle == CARD_STYLE_SHADE
     }
 
     private fun setupEventToggles() {
@@ -89,6 +128,9 @@ class DynamicBar : SettingsPreferenceFragment() {
             pref.setOnPreferenceChangeListener { _, newValue ->
                 val enabled = newValue as Boolean
                 toggleEvent(typeId, enabled)
+                if (typeId == "notification") {
+                    updateCompactNotificationVisibility()
+                }
                 true
             }
         }
@@ -118,6 +160,12 @@ class DynamicBar : SettingsPreferenceFragment() {
         )
     }
 
+    private fun updateCompactNotificationVisibility() {
+        val compactPref = findPreference<Preference>(SETTINGS_KEY_COMPACT_NOTIFICATIONS)
+        val notifPref = findPreference<SwitchPreferenceCompat>("event_notification")
+        compactPref?.isVisible = notifPref?.isChecked == true
+    }
+
     private fun registerObserver() {
         settingsObserver = object : ContentObserver(handler) {
             override fun onChange(selfChange: Boolean, uri: Uri?) {
@@ -128,6 +176,7 @@ class DynamicBar : SettingsPreferenceFragment() {
                             val pref = findPreference<SwitchPreferenceCompat>("event_$typeId")
                             pref?.isChecked = typeId !in disabledEvents
                         }
+                        updateCompactNotificationVisibility()
                     }
                     SETTINGS_KEY_KEYGUARD_ENABLED -> {
                         val enabled = Settings.Secure.getIntForUser(
@@ -154,11 +203,42 @@ class DynamicBar : SettingsPreferenceFragment() {
     }
 
     companion object {
-        private const val SETTINGS_KEY_ENABLED = "ax_dynamic_bar_enabled"
-        private const val SETTINGS_KEY_KEYGUARD_ENABLED = "ax_dynamic_bar_keyguard_enabled"
-        private const val SETTINGS_KEY_EVENTS = "ax_dynamic_bar_events"
-        private const val SETTINGS_KEY_BATTERY_CHIP_MODE = "ax_dynamic_bar_keyguard_battery_chip_mode"
-        private const val SETTINGS_KEY_MUSIC_PILL = "ax_dynamic_bar_keyguard_music_pill"
+        private const val SETTINGS_KEY_ENABLED = Settings.Secure.AX_DYNAMIC_BAR_ENABLED
+        private const val SETTINGS_KEY_KEYGUARD_ENABLED =
+            Settings.Secure.AX_DYNAMIC_BAR_KEYGUARD_ENABLED
+        private const val SETTINGS_KEY_EVENTS = Settings.Secure.AX_DYNAMIC_BAR_EVENTS
+        private const val SETTINGS_KEY_COMPACT_NOTIFICATIONS =
+            Settings.Secure.AX_DYNAMIC_BAR_COMPACT_NOTIFICATIONS
+        private const val SETTINGS_KEY_BATTERY_CHIP_MODE =
+            Settings.Secure.AX_DYNAMIC_BAR_KEYGUARD_BATTERY_CHIP_MODE
+        private const val SETTINGS_KEY_HAPTICS = Settings.Secure.AX_DYNAMIC_BAR_HAPTICS
+        private const val SETTINGS_KEY_CHIP_MORPH = Settings.Secure.AX_DYNAMIC_BAR_CHIP_MORPH
+        private const val SETTINGS_KEY_CENTER_ISLAND =
+            Settings.Secure.AX_DYNAMIC_BAR_CENTER_ISLAND
+        private const val SETTINGS_KEY_CARD_STYLE = Settings.Secure.AX_DYNAMIC_BAR_CARD_STYLE
+        private const val SETTINGS_KEY_SHADE_COLOR_STYLE = Settings.Secure.SHADE_COLOR_STYLE
+        private const val CARD_STYLE_SHADE = 1
+
+        // Whether the camera cutout sits centred on the screen's natural top edge.
+        private fun hasCenterCutout(context: Context): Boolean {
+            val display = context.display ?: return false
+            val cutout = display.cutout ?: return false
+            val rotation = display.rotation
+            val rect = when (rotation) {
+                Surface.ROTATION_90 -> cutout.boundingRectLeft
+                Surface.ROTATION_180 -> cutout.boundingRectBottom
+                Surface.ROTATION_270 -> cutout.boundingRectRight
+                else -> cutout.boundingRectTop
+            }
+            if (rect.isEmpty) return false
+            val bounds = context.getSystemService(WindowManager::class.java)
+                ?.maximumWindowMetrics?.bounds ?: return false
+            val sideways = rotation == Surface.ROTATION_90 || rotation == Surface.ROTATION_270
+            val edge = if (sideways) bounds.height() else bounds.width()
+            val center = if (sideways) rect.exactCenterY() else rect.exactCenterX()
+            val size = if (sideways) rect.height() else rect.width()
+            return edge > 0 && center / edge in 0.35f..0.65f && size <= edge * 0.4f
+        }
 
         @JvmStatic
         fun reset(context: Context) {
@@ -172,11 +252,27 @@ class DynamicBar : SettingsPreferenceFragment() {
                 UserHandle.USER_CURRENT
             )
             Settings.Secure.putIntForUser(
-                resolver, SETTINGS_KEY_MUSIC_PILL, 0,
+                resolver, SETTINGS_KEY_COMPACT_NOTIFICATIONS, 1,
                 UserHandle.USER_CURRENT
             )
             Settings.Secure.putIntForUser(
                 resolver, SETTINGS_KEY_BATTERY_CHIP_MODE, 1,
+                UserHandle.USER_CURRENT
+            )
+            Settings.Secure.putIntForUser(
+                resolver, SETTINGS_KEY_HAPTICS, 1,
+                UserHandle.USER_CURRENT
+            )
+            Settings.Secure.putIntForUser(
+                resolver, SETTINGS_KEY_CHIP_MORPH, 1,
+                UserHandle.USER_CURRENT
+            )
+            Settings.Secure.putIntForUser(
+                resolver, SETTINGS_KEY_CENTER_ISLAND, 0,
+                UserHandle.USER_CURRENT
+            )
+            Settings.Secure.putIntForUser(
+                resolver, SETTINGS_KEY_CARD_STYLE, 0,
                 UserHandle.USER_CURRENT
             )
         }
