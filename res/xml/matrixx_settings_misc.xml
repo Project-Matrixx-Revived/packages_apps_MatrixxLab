@@ -24,6 +24,11 @@
         android:title="@string/miscellaneous_spoofing_category">
 
         <!-- Component spoofing -->
+        <Preference
+            android:key="spoofing"
+            android:title="@string/spoofing_title"
+            android:summary="@string/spoofing_summary"
+            android:fragment="com.matrixx.settings.fragments.misc.Spoofing" />
 
         <!-- Application downgrade -->
         <com.matrixx.settings.preferences.GlobalSettingSwitchPreference
