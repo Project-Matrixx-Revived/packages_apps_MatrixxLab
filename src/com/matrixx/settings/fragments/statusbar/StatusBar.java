@@ -39,6 +39,7 @@ import lineageos.preference.LineageSystemSettingListPreference;
 import com.matrixx.settings.preferences.SystemSettingSwitchPreference;
 import com.matrixx.settings.preferences.SystemSettingListPreference;
 import com.matrixx.settings.preferences.colorpicker.ColorPickerPreference;
+import com.matrixx.settings.utils.PreferenceUtils;
 import com.matrixx.settings.utils.DeviceUtils;
 
 @SearchIndexable
@@ -204,6 +205,12 @@ public class StatusBar extends SettingsPreferenceFragment implements
         if (mLogoColorPicker != null) {
             mLogoColorPicker.setEnabled(logoColor == 2);
         }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
     }
 
     @Override

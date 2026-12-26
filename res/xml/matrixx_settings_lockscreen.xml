@@ -36,11 +36,12 @@
         android:key="lockscreen_interface_category"
         android:title="@string/lockscreen_interface_category">
 
-        <Preference
-            android:key="lock_glymps_settings"
+        <com.matrixx.settings.preferences.SystemSettingPrimarySwitchPreference
+            android:key="lock_glymps_enabled"
             android:title="@string/lock_glymps_title"
             android:summary="@string/lock_glymps_enable_summary"
-            android:fragment="com.matrixx.settings.fragments.lockscreen.LockGlympsSettings" />
+            android:fragment="com.matrixx.settings.fragments.lockscreen.LockGlympsSettings"
+            android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="kg_user_switcher_enabled"
@@ -49,23 +50,26 @@
             android:defaultValue="false" />
 
         <!-- Lockscreen Media Art -->
-        <Preference
-            android:key="media_art_settings"
+        <com.matrixx.settings.preferences.SystemSettingPrimarySwitchPreference
+            android:key="ls_media_art_enabled"
             android:title="@string/ls_media_art_title"
             android:summary="@string/ls_media_art_summary"
-            android:fragment="com.matrixx.settings.fragments.lockscreen.MediaArtSettings" />
+            android:fragment="com.matrixx.settings.fragments.lockscreen.MediaArtSettings"
+            android:defaultValue="false" />
 
-        <Preference
-            android:key="pulse_settings"
+        <com.matrixx.settings.preferences.SecureSettingPrimarySwitchPreference
+            android:key="lockscreen_pulse_enabled"
             android:title="@string/pulse_settings_title"
             android:summary="@string/pulse_settings_summary"
-            android:fragment="com.matrixx.settings.fragments.lockscreen.PulseSettings" />
+            android:fragment="com.matrixx.settings.fragments.lockscreen.PulseSettings"
+            android:defaultValue="false" />
 
-        <Preference
-            android:key="nowplaying_settings"
+        <com.matrixx.settings.preferences.SystemSettingPrimarySwitchPreference
+            android:key="nowplaying_enabled"
             android:title="@string/nowplaying_title"
             android:summary="@string/nowplaying_summary"
-            android:fragment="com.matrixx.settings.fragments.lockscreen.NowplayingSettings" />
+            android:fragment="com.matrixx.settings.fragments.lockscreen.NowplayingSettings"
+            android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="lockscreen_show_carrier"

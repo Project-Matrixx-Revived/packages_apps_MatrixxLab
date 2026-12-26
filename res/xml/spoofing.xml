@@ -14,18 +14,20 @@
         android:title="@string/spoofing_integrity_category">
 
         <!-- TrickyStore -->
-        <Preference
-            android:key="tricky_store"
+        <com.matrixx.settings.preferences.SystemSettingPrimarySwitchPreference
+            android:key="spoof_trickystore_enabled"
             android:title="@string/tricky_store_title"
             android:summary="@string/tricky_store_summary"
-            android:fragment="com.matrixx.settings.fragments.misc.TrickyStore" />
+            android:fragment="com.matrixx.settings.fragments.misc.TrickyStore"
+            android:defaultValue="true" />
 
         <!-- Play Integrity Fix -->
-        <Preference
-            android:key="play_integrity_fix"
+        <com.matrixx.settings.preferences.SystemSettingPrimarySwitchPreference
+            android:key="spoof_pif_enabled"
             android:title="@string/play_integrity_fix_title"
             android:summary="@string/play_integrity_fix_summary"
-            android:fragment="com.matrixx.settings.fragments.misc.PlayIntegrityFix" />
+            android:fragment="com.matrixx.settings.fragments.misc.PlayIntegrityFix"
+            android:defaultValue="true" />
     </PreferenceCategory>
 
     <!-- Device Identity -->
@@ -41,7 +43,7 @@
             android:fragment="com.matrixx.settings.fragments.misc.UserSelectedAppSpoofSettings" />
 
         <!-- Pixel props -->
-        <org.evolution.settings.preferences.SecureSettingSwitchPreference
+        <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="pi_pp_spoof"
             android:title="@string/spoofing_pixel_props_title"
             android:summary="@string/spoofing_pixel_props_summary"
@@ -66,14 +68,14 @@
         android:title="@string/spoofing_app_specific_category">
 
         <!-- Google Photos -->
-        <org.evolution.settings.preferences.SecureSettingSwitchPreference
+        <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="pi_photos_spoof"
             android:title="@string/spoofing_photos_title"
             android:summary="@string/spoofing_photos_summary"
             android:defaultValue="true" />
 
         <!-- Snapchat -->
-        <org.evolution.settings.preferences.SecureSettingSwitchPreference
+        <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="pi_snapchat_spoof"
             android:title="@string/spoofing_snap_title"
             android:summary="@string/spoofing_snap_summary"

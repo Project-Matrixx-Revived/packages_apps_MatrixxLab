@@ -38,6 +38,7 @@ import com.matrixx.settings.utils.SystemUtils;
 import com.matrixx.settings.utils.TelephonyUtils;
 
 import java.util.List;
+import com.matrixx.settings.utils.PreferenceUtils;
 
 @SearchIndexable
 public class LockScreen extends SettingsPreferenceFragment
@@ -147,6 +148,7 @@ public class LockScreen extends SettingsPreferenceFragment
     @Override
     public void onResume() {
         super.onResume();
+        PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
         updateWeatherSettings();
     }
 
