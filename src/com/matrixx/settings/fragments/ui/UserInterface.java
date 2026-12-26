@@ -34,6 +34,7 @@ import com.android.internal.util.matrixx.ThemeUtils;
 import com.android.internal.util.matrixx.SystemRestartUtils;
 
 import java.util.List;
+import com.matrixx.settings.utils.PreferenceUtils;
 
 @SearchIndexable
 public class UserInterface extends SettingsPreferenceFragment
@@ -79,6 +80,12 @@ public class UserInterface extends SettingsPreferenceFragment
     public static void reset(Context context) {
         ContentResolver resolver = context.getContentResolver();
 
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
     }
 
     @Override

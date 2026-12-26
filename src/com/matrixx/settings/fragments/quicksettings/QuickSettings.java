@@ -47,6 +47,7 @@ import lineageos.providers.LineageSettings;
 import com.android.internal.util.matrixx.VibrationUtils;
 
 import java.util.List;
+import com.matrixx.settings.utils.PreferenceUtils;
 import java.util.ArrayList;
 
 @SearchIndexable
@@ -296,6 +297,12 @@ public class QuickSettings extends SettingsPreferenceFragment implements
             VibrationUtils.triggerVibration(getContext(), 3);
         }
         return super.onPreferenceTreeClick(preference);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
     }
 
     @Override

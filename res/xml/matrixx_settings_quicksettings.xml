@@ -24,11 +24,12 @@
         android:key="quick_settings_interface_category"
         android:title="@string/quick_settings_interface_category">
 
-        <Preference
-            android:key="qs_header_image"
+        <com.matrixx.settings.preferences.SystemSettingPrimarySwitchPreference
+            android:key="status_bar_custom_header"
             android:title="@string/qs_header_image_title"
             android:summary="@string/qs_header_image_summary"
-            android:fragment="com.matrixx.settings.fragments.quicksettings.QsHeaderImageSettings" />
+            android:fragment="com.matrixx.settings.fragments.quicksettings.QsHeaderImageSettings"
+            android:defaultValue="false" />
 
         <!-- Data usage -->
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference

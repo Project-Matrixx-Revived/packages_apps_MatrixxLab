@@ -140,11 +140,12 @@
             android:defaultValue="true" />
 
         <!-- Smart Pixels -->
-        <Preference
-            android:key="smart_pixels"
+        <com.matrixx.settings.preferences.SecureSettingPrimarySwitchPreference
+            android:key="smart_pixel_filter_enabled"
             android:title="@string/smart_pixels_title"
             android:summary="@string/smart_pixels_summary"
-            android:fragment="com.matrixx.settings.fragments.misc.SmartPixels" />
+            android:fragment="com.matrixx.settings.fragments.misc.SmartPixels"
+            android:defaultValue="false" />
 
         <!-- Sensor block per package -->
         <Preference

@@ -51,17 +51,19 @@
             android:title="@string/status_bar_clock_chip_title"
             android:summary="@string/status_bar_clock_chip_summary" />
 			
-        <Preference
-            android:key="dynamic_bar"
+        <com.matrixx.settings.preferences.SecureSettingPrimarySwitchPreference
+            android:key="ax_dynamic_bar_enabled"
             android:title="@string/dynamic_bar"
             android:summary="@string/dynamic_bar_enable_summary"
-            android:fragment="com.matrixx.settings.fragments.statusbar.DynamicBar" />
+            android:fragment="com.matrixx.settings.fragments.statusbar.DynamicBar"
+            android:defaultValue="false" />
 
-        <Preference
-            android:key="cutout_progress"
+        <com.matrixx.settings.preferences.SecureSettingPrimarySwitchPreference
+            android:key="cutout_progress_enabled"
             android:title="@string/cutout_progress_title"
             android:summary="@string/cutout_progress_summary"
-            android:fragment="com.matrixx.settings.fragments.statusbar.CutoutProgressSettingsFragment" />
+            android:fragment="com.matrixx.settings.fragments.statusbar.CutoutProgressSettingsFragment"
+            android:defaultValue="false" />
 
         <!-- Notification counter -->
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
@@ -109,11 +111,12 @@
             android:defaultValue="0" />
 
         <!-- Battery bar -->
-        <Preference
-            android:key="batterybar"
+        <com.matrixx.settings.preferences.SystemSettingPrimarySwitchPreference
+            android:key="statusbar_battery_bar"
             android:title="@string/battery_bar_title"
             android:summary="@string/battery_bar_summary"
-            android:fragment="com.matrixx.settings.fragments.statusbar.BatteryBar" />
+            android:fragment="com.matrixx.settings.fragments.statusbar.BatteryBar"
+            android:defaultValue="false" />
 
      </PreferenceCategory>
 

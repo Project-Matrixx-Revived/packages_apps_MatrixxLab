@@ -87,11 +87,12 @@
             android:summary="@string/doze_display_summary"
             android:fragment="com.matrixx.settings.fragments.ui.DozeSettings" />
 
-        <Preference
-            android:key="edge_light_settings"
+        <com.matrixx.settings.preferences.SystemSettingPrimarySwitchPreference
+            android:key="edge_light_enabled"
             android:title="@string/edge_light_title"
             android:summary="@string/edge_light_summary"
-            android:fragment="com.matrixx.settings.fragments.ui.EdgeLightSettings" />
+            android:fragment="com.matrixx.settings.fragments.ui.EdgeLightSettings"
+            android:defaultValue="false" />
 
         <!-- Ambient Music Ticker -->
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
