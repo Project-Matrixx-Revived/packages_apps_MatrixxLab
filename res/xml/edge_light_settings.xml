@@ -17,7 +17,7 @@
 
     <lineageos.preference.SystemSettingMainSwitchPreference
         android:key="edge_light_enabled"
-        android:title="@string/enable" />
+        android:title="@string/action_enable" />
 
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="edge_light_pulse_count"

@@ -22,7 +22,7 @@
 
     <lineageos.preference.SecureSettingMainSwitchPreference
         android:key="lockscreen_pulse_enabled"
-        android:title="@string/enable" />
+        android:title="@string/action_enable" />
 
     <com.matrixx.settings.preferences.SecureSettingSwitchPreference
         android:key="pulse_show_on_ambient"

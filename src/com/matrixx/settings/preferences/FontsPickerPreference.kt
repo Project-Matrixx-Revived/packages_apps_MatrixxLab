@@ -234,7 +234,7 @@ class FontsPickerPreference @JvmOverloads constructor(
             AlertDialog.Builder(ctx)
                 .setTitle(R.string.systemui_restart_title)
                 .setMessage(R.string.systemui_restart_message)
-                .setPositiveButton(R.string.systemui_restart_yes) { _, _ -> onConfirm() }
+                .setPositiveButton(R.string.action_yes) { _, _ -> onConfirm() }
                 .setNegativeButton(R.string.systemui_restart_not_now) { _, _ -> onLater() }
                 .show()
         }
