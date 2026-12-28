@@ -1436,9 +1436,9 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="reset_default_title">Reset to default</string>
     
     <!-- Miscellaneous/Spoofing -->
-    <string name="spoofing_title">Spoofing</string>
+    <string name="spoofing_title">Spoofing hub</string>
     <string name="spoofing_summary">Play Integrity, device identity, and feature spoofing</string>
-    <string name="spoofing_integrity_category">Play Integrity</string>
+    <string name="spoofing_integrity_category">Play Integrity Fix</string>
     <string name="spoofing_identity_category">Device identity</string>
     <string name="spoofing_features_category">Hardware features</string>
     <string name="spoofing_pixel_props_title">Pixel props</string>
@@ -1455,24 +1455,24 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="spoofing_reset_defaults_dialog_message">This clears the Play Integrity config, security patch override and GameProps config, and restores the default TrickyStore target list. Your keybox is kept. Play Integrity and the patch level are fetched again shortly afterwards. Enable toggles are not changed.</string>
     <string name="spoofing_reset_defaults_confirm">Reset</string>
     <string name="spoofing_reset_defaults_done">Spoofing settings reset</string>
-    <string name="tensor_spoof_title">Tensor feature targets</string>
+    <string name="tensor_spoof_title">Tensor spoofing</string>
   <string name="tensor_spoof_title">Tensor feature targets</string>
-    <string name="tensor_spoof_summary">Grant selected apps access to Pixel Tensor-exclusive AI features</string>
+    <string name="tensor_spoof_summary">Grant selected apps access to Pixel Tensor-exclusive features</string>
     <string name="tensor_spoof_enable">Tensor spoofing</string>
     <string name="tensor_spoof_enable_summary">Grant selected apps access to Pixel Tensor-exclusive features</string>
     <string name="tensor_targets_none_configured">No apps targeted</string>
     <string name="tensor_targets_count">%1$d apps targeted</string>
     <string name="tensor_targets_empty_description">Selected apps will report Tensor hardware features to unlock AI and Pixel-exclusive functionality</string>
-    <string name="user_selectable_app_spoofing_title">App &amp; game spoofing</string>
+    <string name="user_selectable_app_spoofing_title">App and game spoofing</string>
     <string name="user_selectable_app_spoofing_summary">Spoof device properties for specific apps and games</string>
     <string name="user_select_spoofing_profile_title">Select spoofing profile</string>
     <string name="app_spoofing_category_title">Per-app spoofing</string>
-    <string name="app_spoofing_header_title">Enable spoofing</string>
-    <string name="app_spoofing_configured_count">%1$d apps &amp; games spoofed</string>
+    <string name="app_spoofing_header_title">Use spoofing</string>
+    <string name="app_spoofing_configured_count">%1$d apps and games spoofed</string>
     <string name="app_spoofing_disabled">Disabled</string>
-    <string name="app_spoofing_add_apps">Add apps &amp; games</string>
+    <string name="app_spoofing_add_apps">Add apps and games</string>
     <string name="app_spoofing_clear_all">Clear all</string>
-    <string name="app_spoofing_configured_apps">Configured apps &amp; games</string>
+    <string name="app_spoofing_configured_apps">Configured apps and games</string>
     <string name="app_spoofing_no_apps_configured">No apps or games configured</string>
     <string name="app_spoofing_spoof_model">Spoof model</string>
     <string name="app_spoofing_select_spoof_model">Select spoof model</string>
@@ -1559,7 +1559,7 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="pif_spoof_vending_sdk_summary">Present SDK 32 to the Play Store to force the legacy &lt;A13 verdict path. Never raised above the real SDK. Can break Play Store behavior, so leave off unless testing</string>
     <string name="pif_vending_finger_custom_summary">Custom fingerprint: %1$s</string>
     <string name="pif_spoof_build_title">Spoof build fields</string>
-    <string name="pif_spoof_build_summary">Present the fingerprint\'s Build fields (model, device, fingerprint, ...) to DroidGuard</string>
+    <string name="pif_spoof_build_summary">Present the fingerprint\'s Build fields (model, device, fingerprint, …) to DroidGuard</string>
     <string name="pif_spoof_props_title">Spoof system properties</string>
     <string name="pif_spoof_props_summary">Present the fingerprint\'s build id, security patch, API level and product identity to DroidGuard</string>
     <string name="pif_spoof_provider_title">Spoof keystore provider</string>
@@ -1595,7 +1595,7 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="ts_targets_saved">Target list saved</string>
     <string name="ts_failed">Failed: %s</string>
     <string name="ts_footer_title">Passing strong integrity</string>
-    <string name="ts_footer_body">A keybox is fetched and kept valid automatically. The revocation status is checked every 24 hours, and a new keybox is fetched from the official source if the current one is revoked or suspended.\n\nFor manual setup:\n1. Tap \"Fetch official keybox\" to download one automatically, or import your own from a trusted source.\n2. Open \"Manage target apps\" and select the apps that require integrity checks.\n3. Set target mode to \"Leaf\" if your device has a working TEE; otherwise leave it as Auto.\n4. Recheck your Play Integrity status.\n\nNote: If no valid official keybox is available, auto-fetch is paused for 24 hours before retrying. Always delete the existing keybox before importing a new one.</string>
+    <string name="ts_footer_body">A keybox is fetched and kept valid automatically. The revocation status is checked every 24 hours, and a new keybox is fetched from the official source if the current one is revoked or suspended.\n\nFor manual setup:\n1. Tap \"Fetch latest keybox\" to download one automatically, or import your own from a trusted source.\n2. Open \"Manage target apps\" and select the apps that require integrity checks.\n3. Set target mode to \"Leaf\" if your device has a working TEE; otherwise leave it as Auto.\n4. Recheck your Play Integrity status.\n\nNote: If no valid latest keybox is available, auto-fetch is paused for 24 hours before retrying. Always delete the existing keybox before importing a new one.</string>
     <string name="ts_patch_date_hint" translatable="false">e.g. 2026-07-05, YYYY-MM-05, or per-package blocks</string>
     <string name="ts_patch_stale_warning">%1$s (stale, 12+ months old)</string>
     <string name="ts_security_patch">Security patch date</string>
@@ -1614,10 +1614,10 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="ts_verification_auto_count">%1$d auto</string>
     <string name="ts_verification_cert_count">%1$d cert</string>
     <string name="ts_verification_leaf_count">%1$d leaf</string>
-    <string name="ts_fetch_keybox">Fetch official keybox</string>
+    <string name="ts_fetch_keybox">Fetch latest keybox</string>
     <string name="ts_fetch_keybox_summary">Download keybox from Evolution X servers</string>
     <string name="ts_fetch_keybox_fetching">Fetching keybox…</string>
-    <string name="ts_fetch_keybox_success">Official keybox fetched successfully</string>
+    <string name="ts_fetch_keybox_success">Latest keybox fetched successfully</string>
     <string name="ts_fetch_keybox_failed">Fetch failed: %s</string>
     <string name="ts_fetch_keybox_same_file">Keybox is already up to date</string>
     <string name="ts_fetch_keybox_blocked">Your keybox is valid — no fetch needed</string>
@@ -1627,12 +1627,12 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
 
     <!-- Keybox info row -->
     <string name="ts_chain_invalid_title">Invalid certificate chain</string>
-    <string name="ts_chain_invalid_message">The keybox certificate chain is invalid or could not be verified. It may be corrupted or tampered with. Would you like to replace it with the official keybox?</string>
+    <string name="ts_chain_invalid_message">The keybox certificate chain is invalid or could not be verified. It may be corrupted or tampered with. Would you like to replace it with the latest keybox?</string>
     <string name="ts_expiring_soon_title">Keybox expiring soon</string>
-    <string name="ts_expiring_soon_message">This keybox\'s certificate expires on %1$s. It currently passes integrity but will stop working after expiry. Replace it now with the official keybox?</string>
+    <string name="ts_expiring_soon_message">This keybox\'s certificate expires on %1$s. It currently passes integrity but will stop working after expiry. Replace it now with the latest keybox?</string>
     <string name="ts_expiry_unknown">unknown expiry</string>
     <string name="ts_untrusted_root_title">Unrecognized keybox root</string>
-    <string name="ts_untrusted_root_message">This keybox has a certificate chain rooted at an authority not recognized by Evolution X. It may still pass Strong Integrity on some devices. Keep it installed or replace it with the official keybox?</string>
+    <string name="ts_untrusted_root_message">This keybox has a certificate chain rooted at an authority not recognized by MatrixxRevived. It may still pass Strong Integrity on some devices. Keep it installed or replace it with the latest keybox?</string>
     <string name="ts_untrusted_root_keep">Keep</string>
     <string name="ts_untrusted_root_replace">Replace</string>
 
@@ -1919,4 +1919,20 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="lock_glymps_folder_missing_message">Folder does not exist yet.\n\nLocation: %1$s\n\nWould you like to create it?</string>
     <string name="toast_failed_apply_font">Failed to apply font</string>
     <string name="wallpaper_styles_title">Wallpaper styles</string>
+    <!-- Spoofing (from Evolution X) -->
+    <string name="action_import">Import</string>
+    <string name="pif_active_model">Active: %1$s</string>
+    <string name="pif_canary_fingerprint">Canary fingerprint</string>
+    <string name="pif_days_left">%1$dd left</string>
+    <string name="pif_expired">Expired</string>
+    <string name="pif_fingerprint_spoofing">Spoofing</string>
+    <string name="pif_patch_age">Patch %1$s \u00b7 %2$dd old</string>
+    <string name="pif_recommended_suffix">Recommended</string>
+    <string name="pif_vending_finger_custom_clear_hint">Tap to turn off</string>
+    <string name="ts_chip_checking">Checking</string>
+    <string name="ts_chip_expiring">Expiring</string>
+    <string name="ts_chip_invalid">Invalid chain</string>
+    <string name="ts_chip_unchecked">Not checked</string>
+    <string name="ts_chip_unknown_root">Unknown root</string>
+    <string name="ts_chip_valid">Valid</string>
 </resources>

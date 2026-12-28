@@ -28,6 +28,7 @@ import com.android.settings.SettingsPreferenceFragment
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent
 import org.json.JSONObject
 import com.matrixx.settings.preferences.CustomSeekBarPreference
+import com.matrixx.settings.preferences.colorpicker.ColorPickerPreference
 import com.matrixx.settings.utils.toArgb
 
 class ColorsSettingsFragment : SettingsPreferenceFragment(), 
@@ -54,7 +55,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
     }
 
     private lateinit var useWallpaperColors: SwitchPreferenceCompat
-    private lateinit var seedColorPref: Preference
+    private lateinit var seedColorPref: ColorPickerPreference
     private lateinit var wallpaperSeedColorPref: Preference
     private lateinit var themeStyle: ListPreference
     private lateinit var fidelity: SwitchPreferenceCompat
@@ -69,7 +70,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
     private var toneShiftLight: CustomSeekBarPreference? = null
     private var toneShiftDark: CustomSeekBarPreference? = null
     private lateinit var useSecondarySeed: SwitchPreferenceCompat
-    private lateinit var secondarySeedColorPref: Preference
+    private lateinit var secondarySeedColorPref: ColorPickerPreference
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         addPreferencesFromResource(R.xml.monet_settings)
@@ -94,10 +95,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
 
         useWallpaperColors.onPreferenceChangeListener = this
 
-        secondarySeedColorPref.setOnPreferenceClickListener {
-            showSecondarySeedColorPickerDialog()
-            true
-        }
+        secondarySeedColorPref.onPreferenceChangeListener = this
         useSecondarySeed.onPreferenceChangeListener = this
 
         chromaAccent1?.onPreferenceChangeListener = this
@@ -109,10 +107,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         toneShiftLight?.onPreferenceChangeListener = this
         toneShiftDark?.onPreferenceChangeListener = this
         
-        seedColorPref.setOnPreferenceClickListener {
-            showColorPickerDialog()
-            true
-        }
+        seedColorPref.onPreferenceChangeListener = this
         
         wallpaperSeedColorPref.setOnPreferenceClickListener {
             showWallpaperColorPickerDialog()
@@ -196,6 +191,14 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
                 updateSeedColorDependency(useWallpaper)
                 return true
             }
+            KEY_SEED_COLOR -> {
+                applySeedColor(ComposeColor(newValue as Int))
+                return true
+            }
+            KEY_SECONDARY_SEED_COLOR -> {
+                applySecondarySeedColor(ComposeColor(newValue as Int))
+                return true
+            }
             KEY_THEME_STYLE -> {
                 applyThemeStyle(newValue as String)
                 return true
@@ -248,21 +251,6 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         return false
     }
 
-    private fun showColorPickerDialog() {
-        try {
-            val json = getCurrentSettings()
-            val seedColorHex = json.optString("_base_seed_color", "6750A4")
-
-            val dialog = ColorPickerDialogFragment.newInstance(seedColorHex)
-            dialog.setOnColorSelectedListener { color ->
-                applySeedColor(color)
-                updateSeedColorSummary()
-            }
-            dialog.show(parentFragmentManager, ColorPickerDialogFragment.TAG)
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
 
     private fun showWallpaperColorPickerDialog() {
         try {
@@ -277,29 +265,26 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         }
     }
 
-    private fun showSecondarySeedColorPickerDialog() {
-        try {
-            val json = getCurrentSettings()
-            val secondarySeedHex = json.optString("_secondary_seed_color", "FF5500")
 
-            val dialog = ColorPickerDialogFragment.newInstance(secondarySeedHex)
-            dialog.setOnColorSelectedListener { color ->
-                applySecondarySeedColor(color)
-                updateSecondarySeedColorSummary()
-            }
-            dialog.show(parentFragmentManager, ColorPickerDialogFragment.TAG)
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
+    // Seed colors live in a JSON blob, so the color prefs are non-persistent and are
+    // synced from it here without triggering the change listener.
+    private fun updateSecondarySeedColorSummary() {
+        secondarySeedColorPref.setColor(parseSeed("FF5500", "_secondary_seed_color"))
     }
 
-    private fun updateSecondarySeedColorSummary() {
-        try {
+    private fun parseSeed(default: String, vararg jsonKeys: String): Int {
+        val stored = try {
             val json = getCurrentSettings()
-            val seedColor = json.optString("_secondary_seed_color", "FF5500")
-            secondarySeedColorPref.summary = "#${seedColor.uppercase().replace("#", "")}"
+            jsonKeys.asSequence()
+                .map { json.optString(it, "") }
+                .firstOrNull { it.isNotEmpty() }
         } catch (e: Exception) {
-            secondarySeedColorPref.summary = "#FF5500"
+            null
+        }
+        return try {
+            Color.parseColor("#" + (stored ?: default).replace("#", ""))
+        } catch (e: IllegalArgumentException) {
+            Color.parseColor("#$default")
         }
     }
 
@@ -308,13 +293,10 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
     }
 
     private fun updateSeedColorSummary() {
-        try {
-            val json = getCurrentSettings()
-            val seedColor = json.optString("_base_seed_color", "6750A4")
-            seedColorPref.summary = "#${seedColor.uppercase().replace("#", "")}"
-        } catch (e: Exception) {
-            seedColorPref.summary = "#6750A4"
-        }
+        // system_palette is what SystemUI actually themes from, so it wins.
+        seedColorPref.setColor(
+            parseSeed("6750A4", "android.theme.customization.system_palette", "_base_seed_color")
+        )
     }
 
     private fun updateSeedColorDependency(useWallpaper: Boolean) {
