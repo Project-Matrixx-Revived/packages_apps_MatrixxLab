@@ -16,7 +16,6 @@
 package com.matrixx.settings.fragments.lockscreen
 
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -31,6 +30,7 @@ import androidx.preference.Preference
 import com.android.settings.R
 import com.android.settings.preferences.BasePreferenceFragment
 
+import com.matrixx.settings.preferences.showConfirmDialog
 import com.matrixx.settings.utils.ImageUtils
 
 class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
@@ -108,14 +108,21 @@ class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
 
     private fun showDisclaimer() {
         val ctx = context ?: return
-        AlertDialog.Builder(ctx)
-            .setTitle(ctx.getString(R.string.clock_styles_disclaimer_title))
-            .setMessage(ctx.getString(R.string.clock_styles_disclaimer_message))
-            .setPositiveButton(android.R.string.ok) { dialog, _ ->
-                dialog.dismiss()
-            }
-            .setCancelable(false)
-            .show()
+        showConfirmDialog(
+            context = ctx,
+            title = ctx.getString(R.string.clock_styles_disclaimer_title),
+            message = ctx.getString(R.string.clock_styles_disclaimer_message),
+            confirmText = ctx.getString(android.R.string.ok),
+            cancelable = false,
+            onConfirm = {
+                Settings.System.putIntForUser(
+                    ctx.contentResolver,
+                    "custom_clock_disclaimer_dismissed",
+                    1,
+                    UserHandle.USER_CURRENT
+                )
+            },
+        )
     }
 
     private fun updateCustomImagePreference() {

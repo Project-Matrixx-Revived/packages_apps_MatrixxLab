@@ -67,7 +67,7 @@
     <com.matrixx.settings.preferences.colorpicker.SecureSettingColorPickerPreference
         android:key="pulse_custom_color"
         android:title="@string/custom_color"
-        android:defaultValue="#FFFFFF" />
+        android:defaultValue="0xFFFFFFFF" />
 
     <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
         android:key="pulse_bar_count"

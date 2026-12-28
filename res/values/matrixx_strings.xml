@@ -1884,4 +1884,39 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="dynamic_bar_lyrics_translate_to_system">System language (%1$s)</string>
     <string name="shade_color_style_summary">Choose how the notification shade and lock screen bouncer look</string>
     <string name="shade_color_style_title">Shade style</string>
+    <!-- Expressive pickers and dialogs (from Evolution X) -->
+    <string name="color_picker_apply">Apply</string>
+    <string name="color_picker_argb" translatable="false">ARGB</string>
+    <string name="color_picker_clock_title">Clock Color</string>
+    <string name="color_picker_hex" translatable="false">HEX</string>
+    <string name="color_picker_hint_image">Tap the image to pick a color</string>
+    <string name="color_picker_hint_wallpaper">Tap the wallpaper to pick a color</string>
+    <string name="color_picker_import_gallery">Import from Gallery</string>
+    <string name="color_picker_import_image">Import Image</string>
+    <string name="color_picker_reset">Reset to default</string>
+    <string name="color_picker_selected_color">Selected Color</string>
+    <string name="color_picker_tab_custom">Custom</string>
+    <string name="color_picker_tab_image">Image</string>
+    <string name="color_picker_tab_preset">Preset</string>
+    <string name="color_picker_title_image">Pick Color from Image</string>
+    <string name="color_picker_title_wallpaper">Pick Color from Wallpaper</string>
+    <string name="color_picker_wallpaper_error">Unable to load wallpaper</string>
+    <string name="dynamic_bar_demo_add_minute">+1 min</string>
+    <string name="dynamic_bar_demo_running">Running</string>
+    <string name="lock_glymps_cache_cleared">Cache cleared. New wallpapers will be downloaded.</string>
+    <string name="lock_glymps_clear_cache_confirm">Clear</string>
+    <string name="lock_glymps_clear_cache_dialog_message">This will delete all cached wallpapers and they will be re-downloaded. Continue?</string>
+    <string name="lock_glymps_clear_cache_dialog_title">Clear Cache</string>
+    <string name="lock_glymps_custom_urls_dialog_message">Enter direct image URLs, one per line</string>
+    <string name="lock_glymps_custom_urls_dialog_title">Custom Wallpaper URLs</string>
+    <string name="lock_glymps_custom_urls_hint">https://example.com/image1.jpg\nhttps://example.com/image2.png</string>
+    <string name="lock_glymps_custom_urls_saved">Custom URLs saved</string>
+    <string name="lock_glymps_folder_create">Create Folder</string>
+    <string name="lock_glymps_folder_create_failed">Failed to create folder</string>
+    <string name="lock_glymps_folder_created">Folder created: %1$s</string>
+    <string name="lock_glymps_folder_dialog_title">Local Wallpaper Folder</string>
+    <string name="lock_glymps_folder_info_message">Folder location: %1$s\n\nWallpapers found: %2$d\n\nSupported formats: JPG, PNG, WEBP\n\nPlace your wallpaper images in this folder and they will be used randomly.</string>
+    <string name="lock_glymps_folder_missing_message">Folder does not exist yet.\n\nLocation: %1$s\n\nWould you like to create it?</string>
+    <string name="toast_failed_apply_font">Failed to apply font</string>
+    <string name="wallpaper_styles_title">Wallpaper styles</string>
 </resources>

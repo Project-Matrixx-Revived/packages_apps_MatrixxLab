@@ -24,7 +24,7 @@
         android:title="@string/action_enable"
         android:defaultValue="false" />
 
-    <ListPreference
+    <com.matrixx.settings.preferences.PickerListPreference
         android:key="qs_header_provider"
         android:title="@string/qs_header_provider_title"
         android:persistent="false"
@@ -32,7 +32,7 @@
         android:entryValues="@array/qs_header_provider_values"
         android:dependency="status_bar_custom_header" />
 
-    <ListPreference
+    <com.matrixx.settings.preferences.PickerListPreference
         android:key="daylight_header_pack"
         android:title="@string/qs_header_daylight_pack_title"
         android:persistent="false"

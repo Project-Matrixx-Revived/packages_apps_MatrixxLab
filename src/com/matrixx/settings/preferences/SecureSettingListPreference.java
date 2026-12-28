@@ -22,6 +22,7 @@ import android.util.AttributeSet;
 import android.provider.Settings;
 
 public class SecureSettingListPreference extends ListPreference {
+    private ComposeDialogHandle mPickerDialog;
 
     private boolean mAutoSummary = false;
 
@@ -69,5 +70,19 @@ public class SecureSettingListPreference extends ListPreference {
 
     public int getIntValue(int defValue) {
         return getValue() == null ? defValue : Integer.valueOf(getValue());
+    }
+
+    @Override
+    protected void onClick() {
+        mPickerDialog = ListPreferencePicker.openListPicker(this, mPickerDialog);
+    }
+
+    @Override
+    public void onDetached() {
+        if (mPickerDialog != null) {
+            mPickerDialog.dismiss();
+            mPickerDialog = null;
+        }
+        super.onDetached();
     }
 }
