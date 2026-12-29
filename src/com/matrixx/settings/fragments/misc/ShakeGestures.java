@@ -26,6 +26,7 @@ import android.os.SystemProperties;
 import android.util.Log;
 import android.provider.Settings;
 
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 
 import com.android.internal.logging.nano.MetricsProto;
@@ -36,12 +37,59 @@ import com.android.settingslib.search.SearchIndexable;
 
 import java.util.List;
 
+import lineageos.providers.LineageSettings;
+
+import static org.lineageos.internal.util.DeviceKeysConstants.*;
+
 @SearchIndexable
 public class ShakeGestures extends SettingsPreferenceFragment {
+
+    private static final String KEY_SHAKE_ACTION = "shake_gestures_action";
+
+    private ListPreference mShakeAction;
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.shake_settings_gestures);
+
+        mShakeAction = findPreference(KEY_SHAKE_ACTION);
+        if (mShakeAction != null) {
+            mShakeAction.setOnPreferenceChangeListener((pref, newValue) -> {
+                if (LaunchAppAction.isLaunchApp(newValue)) {
+                    // The picker sets the action once an app is picked.
+                    LaunchAppAction.openPicker(getContext(),
+                            LineageSettings.System.KEY_SHAKE_GESTURE_ACTION, pref.getTitle(),
+                            getMetricsCategory());
+                    return false;
+                }
+                return true;
+            });
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        refreshActionList(mShakeAction, LineageSettings.System.KEY_SHAKE_GESTURE_ACTION);
+    }
+
+    /** Reloads an action list, e.g. after an app was picked for "Open app". */
+    private void refreshActionList(ListPreference pref, String setting) {
+        if (pref == null) return;
+        final Action current = Action.fromIntSafe(parseAction(pref.getValue()));
+        final Action action = Action.fromSettings(getContentResolver(), setting, current);
+        pref.setValue(Integer.toString(action.ordinal()));
+        pref.setSummary(LaunchAppAction.isLaunchApp(pref.getValue())
+                ? LaunchAppAction.getSummary(getContext(), setting) : pref.getEntry());
+    }
+
+    private static int parseAction(String value) {
+        try {
+            return value == null ? 0 : Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 
     @Override

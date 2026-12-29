@@ -40,6 +40,7 @@ import com.android.settingslib.search.SearchIndexable;
 
 import com.matrixx.settings.fragments.buttons.ButtonBacklightBrightness;
 import com.matrixx.settings.fragments.buttons.PowerMenuActions;
+import com.matrixx.settings.fragments.misc.LaunchAppAction;
 import com.matrixx.settings.preferences.LineageSystemSettingSeekBarPreference;
 import com.matrixx.settings.utils.DeviceUtils;
 import com.matrixx.settings.utils.TelephonyUtils;
@@ -421,6 +422,27 @@ public class Buttons extends SettingsPreferenceFragment implements
                 (incallHomeBehavior == LineageSettings.Secure.RING_HOME_BUTTON_BEHAVIOR_ANSWER);
             mHomeAnswerCall.setChecked(homeButtonAnswersCall);
         }
+
+        refreshActionList(mHomeLongPressAction,
+                LineageSettings.System.KEY_HOME_LONG_PRESS_ACTION);
+        refreshActionList(mHomeDoubleTapAction,
+                LineageSettings.System.KEY_HOME_DOUBLE_TAP_ACTION);
+        refreshActionList(mBackLongPressAction,
+                LineageSettings.System.KEY_BACK_LONG_PRESS_ACTION);
+        refreshActionList(mMenuPressAction,
+                LineageSettings.System.KEY_MENU_ACTION);
+        refreshActionList(mMenuLongPressAction,
+                LineageSettings.System.KEY_MENU_LONG_PRESS_ACTION);
+        refreshActionList(mAssistPressAction,
+                LineageSettings.System.KEY_ASSIST_ACTION);
+        refreshActionList(mAssistLongPressAction,
+                LineageSettings.System.KEY_ASSIST_LONG_PRESS_ACTION);
+        refreshActionList(mAppSwitchPressAction,
+                LineageSettings.System.KEY_APP_SWITCH_ACTION);
+        refreshActionList(mAppSwitchLongPressAction,
+                LineageSettings.System.KEY_APP_SWITCH_LONG_PRESS_ACTION);
+        refreshActionList(mAppSwitchDoubleTapAction,
+                LineageSettings.System.KEY_APP_SWITCH_DOUBLE_TAP_ACTION);
     }
 
     private ListPreference initList(String key, Action value) {
@@ -436,11 +458,37 @@ public class Buttons extends SettingsPreferenceFragment implements
         return list;
     }
 
-    private void handleListChange(ListPreference pref, Object newValue, String setting) {
+    private boolean handleListChange(ListPreference pref, Object newValue, String setting) {
+        if (LaunchAppAction.isLaunchApp(newValue)) {
+            // The picker sets the action once an app is picked.
+            LaunchAppAction.openPicker(getContext(), setting, pref.getTitle(),
+                    getMetricsCategory());
+            return false;
+        }
         String value = (String) newValue;
         int index = pref.findIndexOfValue(value);
+        if (index < 0) return false;
         pref.setSummary(pref.getEntries()[index]);
         LineageSettings.System.putInt(getContentResolver(), setting, Integer.valueOf(value));
+        return true;
+    }
+
+    /** Reloads an action list, e.g. after an app was picked for "Open app". */
+    private void refreshActionList(ListPreference pref, String setting) {
+        if (pref == null) return;
+        final Action current = Action.fromIntSafe(parseAction(pref.getValue()));
+        final Action action = Action.fromSettings(getContentResolver(), setting, current);
+        pref.setValue(Integer.toString(action.ordinal()));
+        pref.setSummary(LaunchAppAction.isLaunchApp(pref.getValue())
+                ? LaunchAppAction.getSummary(getContext(), setting) : pref.getEntry());
+    }
+
+    private static int parseAction(String value) {
+        try {
+            return value == null ? 0 : Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 
     private void handleSystemListChange(ListPreference pref, Object newValue, String setting) {
@@ -462,45 +510,35 @@ public class Buttons extends SettingsPreferenceFragment implements
             }
             return true;
         } else if (preference == mHomeLongPressAction) {
-            handleListChange((ListPreference) preference, newValue,
+            return handleListChange((ListPreference) preference, newValue,
                     LineageSettings.System.KEY_HOME_LONG_PRESS_ACTION);
-            return true;
         } else if (preference == mHomeDoubleTapAction) {
-            handleListChange((ListPreference) preference, newValue,
+            return handleListChange((ListPreference) preference, newValue,
                     LineageSettings.System.KEY_HOME_DOUBLE_TAP_ACTION);
-            return true;
         } else if (preference == mBackLongPressAction) {
-            handleListChange((ListPreference) preference, newValue,
+            return handleListChange((ListPreference) preference, newValue,
                     LineageSettings.System.KEY_BACK_LONG_PRESS_ACTION);
-            return true;
         } else if (preference == mMenuPressAction) {
-            handleListChange((ListPreference) preference, newValue,
+            return handleListChange((ListPreference) preference, newValue,
                     LineageSettings.System.KEY_MENU_ACTION);
-            return true;
         } else if (preference == mMenuLongPressAction) {
-            handleListChange((ListPreference) preference, newValue,
+            return handleListChange((ListPreference) preference, newValue,
                     LineageSettings.System.KEY_MENU_LONG_PRESS_ACTION);
-            return true;
         } else if (preference == mAssistPressAction) {
-            handleListChange((ListPreference) preference, newValue,
+            return handleListChange((ListPreference) preference, newValue,
                     LineageSettings.System.KEY_ASSIST_ACTION);
-            return true;
         } else if (preference == mAssistLongPressAction) {
-            handleListChange((ListPreference) preference, newValue,
+            return handleListChange((ListPreference) preference, newValue,
                     LineageSettings.System.KEY_ASSIST_LONG_PRESS_ACTION);
-            return true;
         } else if (preference == mAppSwitchPressAction) {
-            handleListChange((ListPreference) preference, newValue,
+            return handleListChange((ListPreference) preference, newValue,
                     LineageSettings.System.KEY_APP_SWITCH_ACTION);
-            return true;
         } else if (preference == mAppSwitchLongPressAction) {
-            handleListChange((ListPreference) preference, newValue,
+            return handleListChange((ListPreference) preference, newValue,
                     LineageSettings.System.KEY_APP_SWITCH_LONG_PRESS_ACTION);
-            return true;
         } else if (preference == mAppSwitchDoubleTapAction) {
-            handleListChange((ListPreference) preference, newValue,
+            return handleListChange((ListPreference) preference, newValue,
                     LineageSettings.System.KEY_APP_SWITCH_DOUBLE_TAP_ACTION);
-            return true;
         } else if (preference == mVolumeKeyCursorControl) {
             handleSystemListChange((ListPreference) preference, newValue,
                     Settings.System.VOLUME_KEY_CURSOR_CONTROL);

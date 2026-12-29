@@ -91,6 +91,12 @@ public class Miscellaneous extends SettingsPreferenceFragment implements
         if (!(newValue instanceof String)) {
             return false;
         }
+        if (LaunchAppAction.isLaunchApp(newValue)) {
+            // The picker sets the action once an app is picked.
+            LaunchAppAction.openPicker(getContext(), setting, pref.getTitle(),
+                    getMetricsCategory());
+            return false;
+        }
         String value = (String) newValue;
         int index = pref.findIndexOfValue(value);
         if (index < 0) {
@@ -126,6 +132,26 @@ public class Miscellaneous extends SettingsPreferenceFragment implements
     public void onResume() {
         super.onResume();
         PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
+        refreshActionList(mThreeFingersSwipeAction,
+                LineageSettings.System.KEY_THREE_FINGERS_SWIPE_ACTION);
+    }
+
+    /** Reloads an action list, e.g. after an app was picked for "Open app". */
+    private void refreshActionList(ListPreference pref, String setting) {
+        if (pref == null) return;
+        final Action current = Action.fromIntSafe(parseAction(pref.getValue()));
+        final Action action = Action.fromSettings(getContentResolver(), setting, current);
+        pref.setValue(Integer.toString(action.ordinal()));
+        pref.setSummary(LaunchAppAction.isLaunchApp(pref.getValue())
+                ? LaunchAppAction.getSummary(getContext(), setting) : pref.getEntry());
+    }
+
+    private static int parseAction(String value) {
+        try {
+            return value == null ? 0 : Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 
     @Override
