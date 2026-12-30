@@ -1411,18 +1411,13 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <!-- Generic actions & labels -->
     <string name="action_enable">Enable</string>
     <string name="action_disable">Disable</string>
-    <string name="action_apply">Apply</string>
     <string name="applied">Applied</string>
-    <string name="action_delete">Delete</string>
     <string name="action_clear">Clear</string>
     <string name="action_yes">Yes</string>
     <string name="action_set">Set</string>
-    <string name="action_reset">Reset</string>
     <string name="action_remove">Remove</string>
     <string name="action_add">Add</string>
     <string name="action_add_apps">Add apps</string>
-    <string name="action_choose_app">Choose app</string>
-    <string name="action_search_apps">Search apps</string>
     <string name="action_select_all">Select all</string>
     <string name="action_restart">Restart</string>
     <string name="action_reboot_now">Reboot now</string>
@@ -2033,21 +2028,6 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <!-- Spoofing (from Evolution X) -->
     <string name="action_import">Import</string>
     <string name="action_export">Export</string>
-    <string name="pif_active_model">Active: %1$s</string>
-    <string name="pif_canary_fingerprint">Canary fingerprint</string>
-    <string name="pif_days_left">%1$dd left</string>
-    <string name="pif_expired">Expired</string>
-    <string name="pif_fingerprint_spoofing">Spoofing</string>
-    <string name="pif_patch_age">Patch %1$s \u00b7 %2$dd old</string>
-    <string name="pif_recommended_suffix">Recommended</string>
-    <string name="pif_device_suggested">%1$s · Suggested</string>
-    <string name="pif_vending_finger_custom_clear_hint">Tap to turn off</string>
-    <string name="ts_chip_checking">Checking</string>
-    <string name="ts_chip_expiring">Expiring</string>
-    <string name="ts_chip_invalid">Invalid chain</string>
-    <string name="ts_chip_unchecked">Not checked</string>
-    <string name="ts_chip_unknown_root">Unknown root</string>
-    <string name="ts_chip_valid">Valid</string>
     <!-- Open app key action -->
     <string name="hardware_keys_action_launch_app">Open app</string>
     <string name="launch_app_summary">Open <xliff:g id="app" example="Chrome">%1$s</xliff:g></string>
