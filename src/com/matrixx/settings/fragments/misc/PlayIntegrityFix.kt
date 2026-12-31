@@ -35,7 +35,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.matrixx.settings.fragments.miscellaneous.TrickyStore
+import com.matrixx.settings.fragments.misc.TrickyStore
 import org.json.JSONObject
 
 class PlayIntegrityFix : SettingsPreferenceFragment() {
@@ -512,7 +512,7 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
         Toast.makeText(ctx, msg, Toast.LENGTH_SHORT).show()
     }
 
-    override fun getMetricsCategory(): Int = MetricsProto.MetricsEvent.EVOLVER
+    override fun getMetricsCategory(): Int = MetricsProto.MetricsEvent.MATRIXX
 
     companion object {
         private const val TAG = "PlayIntegrityFix"
