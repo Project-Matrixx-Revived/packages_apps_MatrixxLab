@@ -227,7 +227,7 @@ fun ClockPickerScreen(
         ExtendedFloatingActionButton(
             onClick = { onApply(selectedClock) },
             icon = { Icon(Icons.Default.Check, contentDescription = null) },
-            text = { Text(stringResource(R.string.apply)) },
+            text = { Text(stringResource(R.string.action_apply)) },
             containerColor = if (hasSelectionChange) {
                 FloatingActionButtonDefaults.containerColor
             } else {

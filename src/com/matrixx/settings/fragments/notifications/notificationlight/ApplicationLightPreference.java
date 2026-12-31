@@ -207,7 +207,7 @@ public class ApplicationLightPreference extends CustomDialogPref<LightSettingsDi
                 (DialogInterface.OnClickListener) null);
         if (mHasDefaults) {
             mDialog.setButton(AlertDialog.BUTTON_NEUTRAL,
-                    getContext().getResources().getString(R.string.reset),
+                    getContext().getResources().getString(R.string.action_reset),
                     (DialogInterface.OnClickListener) null);
         }
 

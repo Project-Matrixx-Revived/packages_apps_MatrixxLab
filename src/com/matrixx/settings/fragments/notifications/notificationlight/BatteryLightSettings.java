@@ -248,7 +248,7 @@ public class BatteryLightSettings extends SettingsPreferenceFragment implements
     @Override
     public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
         if (mMultiColorLed) {
-            menu.add(0, MENU_RESET, 0, R.string.reset)
+            menu.add(0, MENU_RESET, 0, R.string.action_reset)
                     .setIcon(R.drawable.ic_settings_backup_restore)
                     .setAlphabeticShortcut('r')
                     .setShowAsActionFlags(

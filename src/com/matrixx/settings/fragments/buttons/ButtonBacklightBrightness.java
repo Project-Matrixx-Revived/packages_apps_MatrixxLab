@@ -107,7 +107,7 @@ public class ButtonBacklightBrightness extends CustomDialogPref<AlertDialog> imp
     @Override
     protected void onPrepareDialogBuilder(AlertDialog.Builder builder, DialogInterface.OnClickListener listener) {
         super.onPrepareDialogBuilder(builder, listener);
-        builder.setNeutralButton(R.string.reset,
+        builder.setNeutralButton(R.string.action_reset,
                 new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {

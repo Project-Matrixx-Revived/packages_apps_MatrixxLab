@@ -450,7 +450,7 @@ public class NotificationLightSettings extends SettingsPreferenceFragment implem
         }
 
         AlertDialog.Builder builder = new AlertDialog.Builder(requireActivity())
-                .setTitle(R.string.delete)
+                .setTitle(R.string.action_delete)
                 .setMessage(R.string.delete_message)
                 .setIconAttribute(android.R.attr.alertDialogIcon)
                 .setPositiveButton(android.R.string.ok, (dialog, which) ->
@@ -493,7 +493,7 @@ public class NotificationLightSettings extends SettingsPreferenceFragment implem
                 list.setDivider(null);
                 list.setPadding(0, paddingTop, 0, 0);
 
-                builder.setTitle(R.string.choose_app);
+                builder.setTitle(R.string.action_choose_app);
                 builder.setView(list);
                 dialog = builder.create();
 

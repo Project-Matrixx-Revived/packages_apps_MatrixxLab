@@ -105,7 +105,7 @@ public class BrightnessPreference extends CustomDialogPref<AlertDialog>
     protected void onPrepareDialogBuilder(AlertDialog.Builder builder,
             DialogInterface.OnClickListener listener) {
         super.onPrepareDialogBuilder(builder, listener);
-        builder.setNeutralButton(R.string.reset, null);
+        builder.setNeutralButton(R.string.action_reset, null);
         builder.setNegativeButton(R.string.cancel, null);
         builder.setPositiveButton(R.string.dlg_ok, null);
     }
