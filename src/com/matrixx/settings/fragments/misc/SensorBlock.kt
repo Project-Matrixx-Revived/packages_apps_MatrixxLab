@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 /*
  * SPDX-FileCopyrightText: Evolution X
  * SPDX-License-Identifier: Apache-2.0
@@ -262,7 +264,7 @@ private fun SensorBlockContent(context: Context) {
         ) {
             Spacer(modifier = Modifier.height(8.dp))
 
-            SpoofingHeaderCard(
+            ExpressiveHeaderCard(
                 title = stringResource(R.string.sensor_block_header_title),
                 subtitle = when {
                     !masterEnabled -> stringResource(R.string.sensor_block_disabled)
@@ -285,7 +287,7 @@ private fun SensorBlockContent(context: Context) {
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            SpoofingAnimatedVisibility(visible = masterEnabled) {
+            ExpressiveAnimatedVisibility(visible = masterEnabled) {
                 Column {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -321,9 +323,9 @@ private fun SensorBlockContent(context: Context) {
                     Spacer(modifier = Modifier.height(16.dp))
 
                     if (isLoading) {
-                        SpoofingLoadingBox(modifier = Modifier.weight(1f))
+                        ExpressiveLoadingBox(modifier = Modifier.weight(1f))
                     } else if (blockedPackages.isEmpty()) {
-                        SpoofingEmptyState(
+                        ExpressiveEmptyState(
                             icon = Icons.Default.Block,
                             title = stringResource(R.string.sensor_block_no_apps_configured),
                             description = stringResource(R.string.sensor_block_empty_description),
@@ -430,7 +432,7 @@ private fun SensorBlockAddAppDialog(
                 )
 
                 if (filteredApps.isEmpty()) {
-                    SpoofingEmptyState(
+                    ExpressiveEmptyState(
                         icon = Icons.Default.Block,
                         title = if (searchQuery.isBlank())
                             stringResource(R.string.sensor_block_no_apps_available)
@@ -469,5 +471,24 @@ private fun SensorBlockAddAppDialog(
             }
         },
         dismissButton = null,
+    )
+}
+
+// Small coloured section label ("Configured apps"); Evolver dropped it from the shared UI.
+@androidx.compose.runtime.Composable
+private fun SectionLabel(
+    text: String,
+    modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier,
+    includeBottomPadding: Boolean = true,
+) {
+    androidx.compose.material3.Text(
+        text = text,
+        style = androidx.compose.material3.MaterialTheme.typography.labelMedium,
+        color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+        modifier = if (includeBottomPadding)
+            modifier.then(androidx.compose.ui.Modifier.padding(start = 4.dp, bottom = 8.dp))
+        else
+            modifier.then(androidx.compose.ui.Modifier.padding(start = 4.dp)),
     )
 }

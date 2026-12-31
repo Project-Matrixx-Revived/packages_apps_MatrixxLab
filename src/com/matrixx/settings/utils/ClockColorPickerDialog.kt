@@ -82,6 +82,7 @@ private enum class ClockColorTab { PRESET, WALLPAPER, CUSTOM }
 @Composable
 fun ClockColorPickerDialog(
     initialColor: String = "FFFFFF",
+    title: String? = null,
     onDismiss: () -> Unit,
     onColorSelected: (Color) -> Unit
 ) {
